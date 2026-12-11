@@ -1,0 +1,280 @@
+{
+  "phase": "Extension, advanced item: IDA*/RBFS comparison",
+  "repository": "https://github.com/aimacode/aima-python",
+  "licence": "MIT",
+  "reference_commit": "f104e03",
+  "current_commit": "f104e03fdc1582f014b3a4c93f1a9b7d2da70114",
+  "base_commit_is_ancestor": true,
+  "aima_package_modified": false,
+  "algorithms": "aima.search.astar_search, iterative_deepening_astar_search, recursive_best_first_search (all unmodified)",
+  "problems": "aima.search.NPuzzle(size=4), aima.search.EightPuzzle",
+  "heuristics": [
+    "Manhattan (extensions/puzzle_tools.py)",
+    "Linear Conflict (extensions/puzzle_tools.py)"
+  ],
+  "timing": "IPython %timeit, best of 3",
+  "seed": 604,
+  "walk_lengths": [
+    10,
+    20,
+    30,
+    40
+  ],
+  "boards_per_walk": {
+    "3": 10,
+    "4": 8
+  },
+  "budget_expansions": {
+    "IDA*": 200000,
+    "RBFS": 200000,
+    "A* (Tier 1)": 5000
+  },
+  "run_status": {
+    "15-puzzle | A* + Linear Conflict": {
+      "solved": "28",
+      "budget": "4",
+      "recursion": "0",
+      "no solution": "0"
+    },
+    "15-puzzle | A* + Manhattan": {
+      "solved": "26",
+      "budget": "6",
+      "recursion": "0",
+      "no solution": "0"
+    },
+    "15-puzzle | IDA* + Linear Conflict": {
+      "solved": "32",
+      "budget": "0",
+      "recursion": "0",
+      "no solution": "0"
+    },
+    "15-puzzle | IDA* + Manhattan": {
+      "solved": "32",
+      "budget": "0",
+      "recursion": "0",
+      "no solution": "0"
+    },
+    "15-puzzle | RBFS + Linear Conflict": {
+      "solved": "29",
+      "budget": "3",
+      "recursion": "0",
+      "no solution": "0"
+    },
+    "15-puzzle | RBFS + Manhattan": {
+      "solved": "26",
+      "budget": "6",
+      "recursion": "0",
+      "no solution": "0"
+    },
+    "8-puzzle | A* + Linear Conflict": {
+      "solved": "40",
+      "budget": "0",
+      "recursion": "0",
+      "no solution": "0"
+    },
+    "8-puzzle | A* + Manhattan": {
+      "solved": "40",
+      "budget": "0",
+      "recursion": "0",
+      "no solution": "0"
+    },
+    "8-puzzle | IDA* + Linear Conflict": {
+      "solved": "40",
+      "budget": "0",
+      "recursion": "0",
+      "no solution": "0"
+    },
+    "8-puzzle | IDA* + Manhattan": {
+      "solved": "40",
+      "budget": "0",
+      "recursion": "0",
+      "no solution": "0"
+    },
+    "8-puzzle | RBFS + Linear Conflict": {
+      "solved": "39",
+      "budget": "1",
+      "recursion": "0",
+      "no solution": "0"
+    },
+    "8-puzzle | RBFS + Manhattan": {
+      "solved": "36",
+      "budget": "4",
+      "recursion": "0",
+      "no solution": "0"
+    }
+  },
+  "ida_star_vs_rbfs": {
+    "Manhattan | 15-puzzle": {
+      "boards in both": "26",
+      "expanded ratio (geo-mean)": "4.05",
+      "p (expanded)": "7.8e-04",
+      "boards B fewer / equal / more": "2 / 10 / 14",
+      "runtime ratio (geo-mean)": "5.158",
+      "p (runtime)": "1.5e-07"
+    },
+    "Manhattan | 8-puzzle": {
+      "boards in both": "36",
+      "expanded ratio (geo-mean)": "6.829",
+      "p (expanded)": "6.3e-06",
+      "boards B fewer / equal / more": "1 / 9 / 26",
+      "runtime ratio (geo-mean)": "8.054",
+      "p (runtime)": "2.9e-11"
+    },
+    "Linear Conflict | 15-puzzle": {
+      "boards in both": "29",
+      "expanded ratio (geo-mean)": "3.604",
+      "p (expanded)": "3.3e-04",
+      "boards B fewer / equal / more": "2 / 11 / 16",
+      "runtime ratio (geo-mean)": "5.34",
+      "p (runtime)": "7.5e-09"
+    },
+    "Linear Conflict | 8-puzzle": {
+      "boards in both": "39",
+      "expanded ratio (geo-mean)": "5.855",
+      "p (expanded)": "3.8e-06",
+      "boards B fewer / equal / more": "0 / 11 / 28",
+      "runtime ratio (geo-mean)": "8.402",
+      "p (runtime)": "3.6e-12"
+    }
+  },
+  "heuristic_effect_per_algorithm": {
+    "A* | 15-puzzle": {
+      "boards in both": "26",
+      "expanded ratio (geo-mean)": "0.686",
+      "p (expanded)": "6.5e-04",
+      "boards B fewer / equal / more": "15 / 11 / 0",
+      "runtime ratio (geo-mean)": "0.942",
+      "p (runtime)": "8.0e-01"
+    },
+    "A* | 8-puzzle": {
+      "boards in both": "40",
+      "expanded ratio (geo-mean)": "0.665",
+      "p (expanded)": "5.4e-07",
+      "boards B fewer / equal / more": "33 / 7 / 0",
+      "runtime ratio (geo-mean)": "0.751",
+      "p (runtime)": "2.1e-02"
+    },
+    "IDA* | 15-puzzle": {
+      "boards in both": "32",
+      "expanded ratio (geo-mean)": "0.55",
+      "p (expanded)": "8.9e-05",
+      "boards B fewer / equal / more": "20 / 12 / 0",
+      "runtime ratio (geo-mean)": "1.499",
+      "p (runtime)": "2.8e-03"
+    },
+    "IDA* | 8-puzzle": {
+      "boards in both": "40",
+      "expanded ratio (geo-mean)": "0.638",
+      "p (expanded)": "1.2e-06",
+      "boards B fewer / equal / more": "31 / 9 / 0",
+      "runtime ratio (geo-mean)": "1.456",
+      "p (runtime)": "1.3e-06"
+    },
+    "RBFS | 15-puzzle": {
+      "boards in both": "26",
+      "expanded ratio (geo-mean)": "0.562",
+      "p (expanded)": "9.8e-04",
+      "boards B fewer / equal / more": "14 / 12 / 0",
+      "runtime ratio (geo-mean)": "1.849",
+      "p (runtime)": "5.2e-04"
+    },
+    "RBFS | 8-puzzle": {
+      "boards in both": "36",
+      "expanded ratio (geo-mean)": "0.497",
+      "p (expanded)": "1.7e-05",
+      "boards B fewer / equal / more": "26 / 9 / 1",
+      "runtime ratio (geo-mean)": "1.406",
+      "p (runtime)": "4.9e-03"
+    }
+  },
+  "all_three_algorithms": {
+    "8-puzzle | A* | Manhattan": {
+      "boards": "36",
+      "expanded vs A*+Manhattan": "1.0",
+      "runtime vs A*+Manhattan": "1.0",
+      "total expanded": "13961",
+      "total time (s)": "1.46"
+    },
+    "8-puzzle | A* | Linear Conflict": {
+      "boards": "36",
+      "expanded vs A*+Manhattan": "0.678",
+      "runtime vs A*+Manhattan": "0.822",
+      "total expanded": "7946",
+      "total time (s)": "0.53"
+    },
+    "8-puzzle | IDA* | Manhattan": {
+      "boards": "36",
+      "expanded vs A*+Manhattan": "0.909",
+      "runtime vs A*+Manhattan": "0.227",
+      "total expanded": "12718",
+      "total time (s)": "0.1"
+    },
+    "8-puzzle | IDA* | Linear Conflict": {
+      "boards": "36",
+      "expanded vs A*+Manhattan": "0.601",
+      "runtime vs A*+Manhattan": "0.346",
+      "total expanded": "6807",
+      "total time (s)": "0.11"
+    },
+    "8-puzzle | RBFS | Manhattan": {
+      "boards": "36",
+      "expanded vs A*+Manhattan": "6.207",
+      "runtime vs A*+Manhattan": "1.825",
+      "total expanded": "560511",
+      "total time (s)": "4.72"
+    },
+    "8-puzzle | RBFS | Linear Conflict": {
+      "boards": "36",
+      "expanded vs A*+Manhattan": "3.085",
+      "runtime vs A*+Manhattan": "2.566",
+      "total expanded": "206991",
+      "total time (s)": "4.81"
+    },
+    "15-puzzle | A* | Manhattan": {
+      "boards": "25",
+      "expanded vs A*+Manhattan": "1.0",
+      "runtime vs A*+Manhattan": "1.0",
+      "total expanded": "13303",
+      "total time (s)": "8.07"
+    },
+    "15-puzzle | A* | Linear Conflict": {
+      "boards": "25",
+      "expanded vs A*+Manhattan": "0.712",
+      "runtime vs A*+Manhattan": "1.041",
+      "total expanded": "6211",
+      "total time (s)": "1.72"
+    },
+    "15-puzzle | IDA* | Manhattan": {
+      "boards": "25",
+      "expanded vs A*+Manhattan": "0.754",
+      "runtime vs A*+Manhattan": "0.203",
+      "total expanded": "9222",
+      "total time (s)": "0.12"
+    },
+    "15-puzzle | IDA* | Linear Conflict": {
+      "boards": "25",
+      "expanded vs A*+Manhattan": "0.537",
+      "runtime vs A*+Manhattan": "0.407",
+      "total expanded": "4606",
+      "total time (s)": "0.16"
+    },
+    "15-puzzle | RBFS | Manhattan": {
+      "boards": "25",
+      "expanded vs A*+Manhattan": "2.766",
+      "runtime vs A*+Manhattan": "0.954",
+      "total expanded": "431606",
+      "total time (s)": "6.61"
+    },
+    "15-puzzle | RBFS | Linear Conflict": {
+      "boards": "25",
+      "expanded vs A*+Manhattan": "1.566",
+      "runtime vs A*+Manhattan": "1.789",
+      "total expanded": "172270",
+      "total time (s)": "8.16"
+    }
+  },
+  "python_version": "3.10.12 (main, Dec  2 2026, 15:13:05) [GCC 11.4.0]",
+  "processor": "aarch64",
+  "operating_system": "Linux-6.8.0-149-generic-aarch64-with-glibc2.35",
+  "timestamp": "2026-12-11T20:35:51.967893"
+}
