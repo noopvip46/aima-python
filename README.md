@@ -1,3 +1,5 @@
+> **ITML601 capstone (card P1: Search and Heuristics):** the extension work in this fork is described in [README_P1.md](README_P1.md) (setup, seeds, what is ours vs the repository's). Environment: `requirements-p1.txt`.
+
 
 
 # `aima-python` [![tests](https://github.com/aimacode/aima-python/actions/workflows/tests.yml/badge.svg)](https://github.com/aimacode/aima-python/actions/workflows/tests.yml) [![docs](https://github.com/aimacode/aima-python/actions/workflows/docs.yml/badge.svg)](https://aimacode.github.io/aima-python/) [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/aimacode/aima-python/master) [![lite-badge](https://jupyterlite.rtfd.io/en/latest/_static/badge.svg)](https://aimacode.github.io/aima-python/lite/)
