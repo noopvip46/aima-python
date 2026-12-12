@@ -5,13 +5,14 @@ Phase: Extension, Tier 1 core
 Repository: https://github.com/aimacode/aima-python
 Licence: MIT
 Reference commit: f104e03
-Current commit: f104e03fdc1582f014b3a4c93f1a9b7d2da70114
+Current commit: e9f4f5096c23a9db580fcf33a8bd0c890f1cdf8f
 Base commit is ancestor: True
 Aima package modified: False
 Algorithm: aima.search.astar_search (unmodified)
 Problems: aima.search.NPuzzle(size=4), aima.search.EightPuzzle
 Heuristics: ['Manhattan (extensions/puzzle_tools.py)', 'Linear Conflict (extensions/puzzle_tools.py)']
-Timing: IPython %timeit, best of 3
+Timing: IPython %timeit, one search per repeat, mean of 7, plain (uninstrumented) problem
+Memory: tracemalloc peak traced Python allocation, one separate search, plain problem
 Seed: 604
 Walk lengths: [10, 20, 30, 40]
 Boards per walk: {3: 10, 4: 8}
@@ -19,10 +20,10 @@ Budget expansions: {'A*': 5000}
 Exhaustive 8 puzzle check: {'boards': '181440', 'longest optimal solution': '31', 'Manhattan > true distance': '0', 'Linear Conflict > true distance': '0', 'Linear Conflict < Manhattan': '0', 'Linear Conflict > Manhattan': '80040', 'share of boards where Linear Conflict is larger': '44.1%'}
 Baseline notebook manhattan is admissible: False
 Unsolved runs: {'15-puzzle': {'Manhattan': '6', 'Linear Conflict': '4'}}
-Summary: {'15-puzzle': {'boards solved by both': '26', 'expanded, Manhattan (total)': '18068', 'expanded, Linear Conflict (total)': '7500', 'expanded ratio LC/MD (geo-mean)': '0.686', 'p (expanded)': '6.5e-04', 'boards LC fewer / equal / more': '15 / 11 / 0', 'runtime ratio LC/MD (geo-mean)': '0.942', 'p (runtime)': '8.0e-01', 'total time MD (s)': '12.63', 'total time LC (s)': '2.08'}, '8-puzzle': {'boards solved by both': '40', 'expanded, Manhattan (total)': '24274', 'expanded, Linear Conflict (total)': '13828', 'expanded ratio LC/MD (geo-mean)': '0.665', 'p (expanded)': '5.4e-07', 'boards LC fewer / equal / more': '33 / 7 / 0', 'runtime ratio LC/MD (geo-mean)': '0.751', 'p (runtime)': '2.1e-02', 'total time MD (s)': '4.31', 'total time LC (s)': '1.56'}}
-By solution length: {'15-puzzle | <=12': {'boards': '9.0', 'expanded ratio LC/MD': '1.0', 'runtime ratio LC/MD': '2.768'}, '15-puzzle | 13-20': {'boards': '9.0', 'expanded ratio LC/MD': '0.674', 'runtime ratio LC/MD': '0.945'}, '15-puzzle | 21-28': {'boards': '6.0', 'expanded ratio LC/MD': '0.426', 'runtime ratio LC/MD': '0.25'}, '15-puzzle | 29+': {'boards': '2.0', 'expanded ratio LC/MD': '0.564', 'runtime ratio LC/MD': '0.39'}, '8-puzzle | <=12': {'boards': '13.0', 'expanded ratio LC/MD': '0.861', 'runtime ratio LC/MD': '1.957'}, '8-puzzle | 13-20': {'boards': '16.0', 'expanded ratio LC/MD': '0.602', 'runtime ratio LC/MD': '0.552'}, '8-puzzle | 21-28': {'boards': '11.0', 'expanded ratio LC/MD': '0.566', 'runtime ratio LC/MD': '0.38'}}
-Heuristic call cost: {'8-puzzle': {'Manhattan (us/call)': '2.2', 'Linear Conflict (us/call)': '7.5', 'LC / MD': '3.41'}, '15-puzzle': {'Manhattan (us/call)': '3.97', 'Linear Conflict (us/call)': '13.61', 'LC / MD': '3.43'}}
+Summary: {'15-puzzle': {'boards solved by both': '26', 'expanded, Manhattan (total)': '18068', 'expanded, Linear Conflict (total)': '7500', 'expanded ratio LC/MD (geo-mean)': '0.686', 'boards LC fewer / equal / more': '15 / 11 / 0', 'runtime ratio LC/MD (geo-mean)': '0.944', 'boards LC faster / slower': '11 / 15', 'total time MD (s)': '12.74', 'total time LC (s)': '2.11', 'peak memory ratio LC/MD (geo-mean)': '0.694', 'mean peak memory MD (KiB)': '602.3', 'mean peak memory LC (KiB)': '257.1'}, '8-puzzle': {'boards solved by both': '40', 'expanded, Manhattan (total)': '24274', 'expanded, Linear Conflict (total)': '13828', 'expanded ratio LC/MD (geo-mean)': '0.665', 'boards LC fewer / equal / more': '33 / 7 / 0', 'runtime ratio LC/MD (geo-mean)': '0.744', 'boards LC faster / slower': '26 / 14', 'total time MD (s)': '4.35', 'total time LC (s)': '1.6', 'peak memory ratio LC/MD (geo-mean)': '0.694', 'mean peak memory MD (KiB)': '350.8', 'mean peak memory LC (KiB)': '208.1'}}
+By solution length: {'15-puzzle | <=12': {'boards': '9.0', 'expanded ratio LC/MD': '1.0', 'runtime ratio LC/MD': '2.784', 'memory ratio LC/MD': '1.016'}, '15-puzzle | 13-20': {'boards': '9.0', 'expanded ratio LC/MD': '0.674', 'runtime ratio LC/MD': '0.941', 'memory ratio LC/MD': '0.68'}, '15-puzzle | 21-28': {'boards': '6.0', 'expanded ratio LC/MD': '0.426', 'runtime ratio LC/MD': '0.251', 'memory ratio LC/MD': '0.433'}, '15-puzzle | 29+': {'boards': '2.0', 'expanded ratio LC/MD': '0.564', 'runtime ratio LC/MD': '0.392', 'memory ratio LC/MD': '0.566'}, '8-puzzle | <=12': {'boards': '13.0', 'expanded ratio LC/MD': '0.861', 'runtime ratio LC/MD': '1.862', 'memory ratio LC/MD': '0.928'}, '8-puzzle | 13-20': {'boards': '16.0', 'expanded ratio LC/MD': '0.602', 'runtime ratio LC/MD': '0.556', 'memory ratio LC/MD': '0.61'}, '8-puzzle | 21-28': {'boards': '11.0', 'expanded ratio LC/MD': '0.566', 'runtime ratio LC/MD': '0.384', 'memory ratio LC/MD': '0.592'}}
+Heuristic call cost: {'8-puzzle': {'Manhattan (us/call)': '2.19', 'Linear Conflict (us/call)': '7.47', 'LC / MD': '3.41'}, '15-puzzle': {'Manhattan (us/call)': '3.99', 'Linear Conflict (us/call)': '13.42', 'LC / MD': '3.36'}}
 Python version: 3.10.12 (main, Dec  2 2026, 15:13:05) [GCC 11.4.0]
 Processor: aarch64
 Operating system: Linux-6.8.0-149-generic-aarch64-with-glibc2.35
-Timestamp: 2026-12-11T20:15:46.894789
+Timestamp: 2026-12-12T23:05:33.060449
