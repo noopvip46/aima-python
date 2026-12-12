@@ -3,7 +3,7 @@
   "repository": "https://github.com/aimacode/aima-python",
   "licence": "MIT",
   "reference_commit": "f104e03",
-  "current_commit": "f104e03fdc1582f014b3a4c93f1a9b7d2da70114",
+  "current_commit": "e9f4f5096c23a9db580fcf33a8bd0c890f1cdf8f",
   "base_commit_is_ancestor": true,
   "aima_package_modified": false,
   "algorithms": "aima.search.astar_search, iterative_deepening_astar_search, recursive_best_first_search (all unmodified)",
@@ -12,7 +12,8 @@
     "Manhattan (extensions/puzzle_tools.py)",
     "Linear Conflict (extensions/puzzle_tools.py)"
   ],
-  "timing": "IPython %timeit, best of 3",
+  "timing": "IPython %timeit, one search per repeat, mean of 7, plain (uninstrumented) problem",
+  "memory": "tracemalloc peak traced Python allocation, one separate search, plain problem",
   "seed": 604,
   "walk_lengths": [
     10,
@@ -107,84 +108,74 @@
     "Manhattan | 15-puzzle": {
       "boards in both": "26",
       "expanded ratio (geo-mean)": "4.05",
-      "p (expanded)": "7.8e-04",
       "boards B fewer / equal / more": "2 / 10 / 14",
-      "runtime ratio (geo-mean)": "5.158",
-      "p (runtime)": "1.5e-07"
+      "runtime ratio (geo-mean)": "5.122",
+      "peak memory ratio (geo-mean)": "0.945"
     },
     "Manhattan | 8-puzzle": {
       "boards in both": "36",
       "expanded ratio (geo-mean)": "6.829",
-      "p (expanded)": "6.3e-06",
       "boards B fewer / equal / more": "1 / 9 / 26",
-      "runtime ratio (geo-mean)": "8.054",
-      "p (runtime)": "2.9e-11"
+      "runtime ratio (geo-mean)": "7.971",
+      "peak memory ratio (geo-mean)": "0.939"
     },
     "Linear Conflict | 15-puzzle": {
       "boards in both": "29",
       "expanded ratio (geo-mean)": "3.604",
-      "p (expanded)": "3.3e-04",
       "boards B fewer / equal / more": "2 / 11 / 16",
-      "runtime ratio (geo-mean)": "5.34",
-      "p (runtime)": "7.5e-09"
+      "runtime ratio (geo-mean)": "5.327",
+      "peak memory ratio (geo-mean)": "0.949"
     },
     "Linear Conflict | 8-puzzle": {
       "boards in both": "39",
       "expanded ratio (geo-mean)": "5.855",
-      "p (expanded)": "3.8e-06",
       "boards B fewer / equal / more": "0 / 11 / 28",
-      "runtime ratio (geo-mean)": "8.402",
-      "p (runtime)": "3.6e-12"
+      "runtime ratio (geo-mean)": "8.318",
+      "peak memory ratio (geo-mean)": "0.948"
     }
   },
   "heuristic_effect_per_algorithm": {
     "A* | 15-puzzle": {
       "boards in both": "26",
       "expanded ratio (geo-mean)": "0.686",
-      "p (expanded)": "6.5e-04",
       "boards B fewer / equal / more": "15 / 11 / 0",
-      "runtime ratio (geo-mean)": "0.942",
-      "p (runtime)": "8.0e-01"
+      "runtime ratio (geo-mean)": "0.944",
+      "peak memory ratio (geo-mean)": "0.694"
     },
     "A* | 8-puzzle": {
       "boards in both": "40",
       "expanded ratio (geo-mean)": "0.665",
-      "p (expanded)": "5.4e-07",
       "boards B fewer / equal / more": "33 / 7 / 0",
-      "runtime ratio (geo-mean)": "0.751",
-      "p (runtime)": "2.1e-02"
+      "runtime ratio (geo-mean)": "0.744",
+      "peak memory ratio (geo-mean)": "0.694"
     },
     "IDA* | 15-puzzle": {
       "boards in both": "32",
       "expanded ratio (geo-mean)": "0.55",
-      "p (expanded)": "8.9e-05",
       "boards B fewer / equal / more": "20 / 12 / 0",
-      "runtime ratio (geo-mean)": "1.499",
-      "p (runtime)": "2.8e-03"
+      "runtime ratio (geo-mean)": "1.48",
+      "peak memory ratio (geo-mean)": "1.007"
     },
     "IDA* | 8-puzzle": {
       "boards in both": "40",
       "expanded ratio (geo-mean)": "0.638",
-      "p (expanded)": "1.2e-06",
       "boards B fewer / equal / more": "31 / 9 / 0",
-      "runtime ratio (geo-mean)": "1.456",
-      "p (runtime)": "1.3e-06"
+      "runtime ratio (geo-mean)": "1.437",
+      "peak memory ratio (geo-mean)": "1.008"
     },
     "RBFS | 15-puzzle": {
       "boards in both": "26",
       "expanded ratio (geo-mean)": "0.562",
-      "p (expanded)": "9.8e-04",
       "boards B fewer / equal / more": "14 / 12 / 0",
-      "runtime ratio (geo-mean)": "1.849",
-      "p (runtime)": "5.2e-04"
+      "runtime ratio (geo-mean)": "1.834",
+      "peak memory ratio (geo-mean)": "1.007"
     },
     "RBFS | 8-puzzle": {
       "boards in both": "36",
       "expanded ratio (geo-mean)": "0.497",
-      "p (expanded)": "1.7e-05",
       "boards B fewer / equal / more": "26 / 9 / 1",
-      "runtime ratio (geo-mean)": "1.406",
-      "p (runtime)": "4.9e-03"
+      "runtime ratio (geo-mean)": "1.385",
+      "peak memory ratio (geo-mean)": "1.014"
     }
   },
   "all_three_algorithms": {
@@ -192,89 +183,113 @@
       "boards": "36",
       "expanded vs A*+Manhattan": "1.0",
       "runtime vs A*+Manhattan": "1.0",
+      "peak memory vs A*+Manhattan": "1.0",
       "total expanded": "13961",
-      "total time (s)": "1.46"
+      "total time (s)": "1.47",
+      "mean peak memory (KiB)": "230.1"
     },
     "8-puzzle | A* | Linear Conflict": {
       "boards": "36",
       "expanded vs A*+Manhattan": "0.678",
-      "runtime vs A*+Manhattan": "0.822",
+      "runtime vs A*+Manhattan": "0.811",
+      "peak memory vs A*+Manhattan": "0.707",
       "total expanded": "7946",
-      "total time (s)": "0.53"
+      "total time (s)": "0.54",
+      "mean peak memory (KiB)": "135.1"
     },
     "8-puzzle | IDA* | Manhattan": {
       "boards": "36",
       "expanded vs A*+Manhattan": "0.909",
-      "runtime vs A*+Manhattan": "0.227",
+      "runtime vs A*+Manhattan": "0.234",
+      "peak memory vs A*+Manhattan": "0.284",
       "total expanded": "12718",
-      "total time (s)": "0.1"
+      "total time (s)": "0.1",
+      "mean peak memory (KiB)": "29.6"
     },
     "8-puzzle | IDA* | Linear Conflict": {
       "boards": "36",
       "expanded vs A*+Manhattan": "0.601",
-      "runtime vs A*+Manhattan": "0.346",
+      "runtime vs A*+Manhattan": "0.352",
+      "peak memory vs A*+Manhattan": "0.286",
       "total expanded": "6807",
-      "total time (s)": "0.11"
+      "total time (s)": "0.11",
+      "mean peak memory (KiB)": "29.8"
     },
     "8-puzzle | RBFS | Manhattan": {
       "boards": "36",
       "expanded vs A*+Manhattan": "6.207",
-      "runtime vs A*+Manhattan": "1.825",
+      "runtime vs A*+Manhattan": "1.864",
+      "peak memory vs A*+Manhattan": "0.267",
       "total expanded": "560511",
-      "total time (s)": "4.72"
+      "total time (s)": "4.81",
+      "mean peak memory (KiB)": "28.2"
     },
     "8-puzzle | RBFS | Linear Conflict": {
       "boards": "36",
       "expanded vs A*+Manhattan": "3.085",
-      "runtime vs A*+Manhattan": "2.566",
+      "runtime vs A*+Manhattan": "2.581",
+      "peak memory vs A*+Manhattan": "0.271",
       "total expanded": "206991",
-      "total time (s)": "4.81"
+      "total time (s)": "4.86",
+      "mean peak memory (KiB)": "28.6"
     },
     "15-puzzle | A* | Manhattan": {
       "boards": "25",
       "expanded vs A*+Manhattan": "1.0",
       "runtime vs A*+Manhattan": "1.0",
+      "peak memory vs A*+Manhattan": "1.0",
       "total expanded": "13303",
-      "total time (s)": "8.07"
+      "total time (s)": "8.14",
+      "mean peak memory (KiB)": "471.5"
     },
     "15-puzzle | A* | Linear Conflict": {
       "boards": "25",
       "expanded vs A*+Manhattan": "0.712",
-      "runtime vs A*+Manhattan": "1.041",
+      "runtime vs A*+Manhattan": "1.043",
+      "peak memory vs A*+Manhattan": "0.718",
       "total expanded": "6211",
-      "total time (s)": "1.72"
+      "total time (s)": "1.75",
+      "mean peak memory (KiB)": "221.4"
     },
     "15-puzzle | IDA* | Manhattan": {
       "boards": "25",
       "expanded vs A*+Manhattan": "0.754",
-      "runtime vs A*+Manhattan": "0.203",
+      "runtime vs A*+Manhattan": "0.205",
+      "peak memory vs A*+Manhattan": "0.344",
       "total expanded": "9222",
-      "total time (s)": "0.12"
+      "total time (s)": "0.13",
+      "mean peak memory (KiB)": "36.3"
     },
     "15-puzzle | IDA* | Linear Conflict": {
       "boards": "25",
       "expanded vs A*+Manhattan": "0.537",
       "runtime vs A*+Manhattan": "0.407",
+      "peak memory vs A*+Manhattan": "0.347",
       "total expanded": "4606",
-      "total time (s)": "0.16"
+      "total time (s)": "0.16",
+      "mean peak memory (KiB)": "36.5"
     },
     "15-puzzle | RBFS | Manhattan": {
       "boards": "25",
       "expanded vs A*+Manhattan": "2.766",
-      "runtime vs A*+Manhattan": "0.954",
+      "runtime vs A*+Manhattan": "0.957",
+      "peak memory vs A*+Manhattan": "0.324",
       "total expanded": "431606",
-      "total time (s)": "6.61"
+      "total time (s)": "6.66",
+      "mean peak memory (KiB)": "34.7"
     },
     "15-puzzle | RBFS | Linear Conflict": {
       "boards": "25",
       "expanded vs A*+Manhattan": "1.566",
-      "runtime vs A*+Manhattan": "1.789",
+      "runtime vs A*+Manhattan": "1.78",
+      "peak memory vs A*+Manhattan": "0.327",
       "total expanded": "172270",
-      "total time (s)": "8.16"
+      "total time (s)": "8.19",
+      "mean peak memory (KiB)": "34.8"
     }
   },
   "python_version": "3.10.12 (main, Dec  2 2026, 15:13:05) [GCC 11.4.0]",
   "processor": "aarch64",
   "operating_system": "Linux-6.8.0-149-generic-aarch64-with-glibc2.35",
-  "timestamp": "2026-12-11T20:35:51.967893"
+  "timestamp": "2026-12-12T23:05:35.015232"
 }
