@@ -3,7 +3,7 @@
   "repository": "https://github.com/aimacode/aima-python",
   "licence": "MIT",
   "reference_commit": "f104e03",
-  "current_commit": "e9f4f5096c23a9db580fcf33a8bd0c890f1cdf8f",
+  "current_commit": "54a3a66da4a1b91a1501e6a10b7892991a5e9505",
   "base_commit_is_ancestor": true,
   "aima_package_modified": false,
   "algorithm": "aima.search.astar_search (unmodified)",
@@ -121,17 +121,17 @@
   "heuristic_call_cost": {
     "8-puzzle": {
       "Manhattan (us/call)": "2.19",
-      "Linear Conflict (us/call)": "7.47",
-      "LC / MD": "3.41"
+      "Linear Conflict (us/call)": "7.48",
+      "LC / MD": "3.42"
     },
     "15-puzzle": {
-      "Manhattan (us/call)": "3.99",
-      "Linear Conflict (us/call)": "13.42",
-      "LC / MD": "3.36"
+      "Manhattan (us/call)": "4.02",
+      "Linear Conflict (us/call)": "13.79",
+      "LC / MD": "3.43"
     }
   },
   "python_version": "3.10.12 (main, Dec  2 2026, 15:13:05) [GCC 11.4.0]",
   "processor": "aarch64",
   "operating_system": "Linux-6.8.0-149-generic-aarch64-with-glibc2.35",
-  "timestamp": "2026-12-12T23:05:33.060449"
+  "timestamp": "2026-12-12T23:23:25.699986"
 }

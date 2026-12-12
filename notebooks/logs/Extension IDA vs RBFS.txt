@@ -5,7 +5,7 @@ Phase: Extension, advanced item: IDA*/RBFS comparison
 Repository: https://github.com/aimacode/aima-python
 Licence: MIT
 Reference commit: f104e03
-Current commit: e9f4f5096c23a9db580fcf33a8bd0c890f1cdf8f
+Current commit: 54a3a66da4a1b91a1501e6a10b7892991a5e9505
 Base commit is ancestor: True
 Aima package modified: False
 Algorithms: aima.search.astar_search, iterative_deepening_astar_search, recursive_best_first_search (all unmodified)
@@ -24,4 +24,4 @@ All three algorithms: {'8-puzzle | A* | Manhattan': {'boards': '36', 'expanded v
 Python version: 3.10.12 (main, Dec  2 2026, 15:13:05) [GCC 11.4.0]
 Processor: aarch64
 Operating system: Linux-6.8.0-149-generic-aarch64-with-glibc2.35
-Timestamp: 2026-12-12T23:05:35.015232
+Timestamp: 2026-12-12T23:23:27.668660
