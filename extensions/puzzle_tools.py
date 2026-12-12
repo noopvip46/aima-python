@@ -9,14 +9,17 @@ This module adds only what the repository does not have:
       (the repository ships Hamming for NPuzzle, and a 3x3-only Manhattan inside search.ipynb)
     * seeded benchmark boards
     * a node budget, so that a hopeless run stops instead of running forever
-    * timing through IPython's %timeit, the same tool search.ipynb uses
+    * timing through IPython's %timeit (the tool search.ipynb uses) and peak memory through tracemalloc,
+      both on the plain, uninstrumented problem
 """
 
 import csv
+import gc
 import math
 import os
 import random
 import time
+import tracemalloc
 
 from aima.search import EightPuzzle, InstrumentedProblem, NPuzzle
 from aima.utils import manhattan_distance
@@ -146,36 +149,55 @@ def count_run(n, state, algorithm, h, budget):
             "expanded": problem.succs, "generated": problem.states, "goal_tests": problem.goal_tests}
 
 
-# ---- timing with %timeit -------------------------------------------------------------------------------------
+# ---- timing with %timeit, memory with tracemalloc (both on the plain, uninstrumented problem) -------------------
 
-def timeit_run(n, state, algorithm, h, repeats=3):
-    """Time one repository search on one board with IPython's %timeit (same tool as search.ipynb).
-    %timeit picks the number of loops itself (one loop for slow runs); the best of `repeats` is returned,
-    in seconds per run. The problem is built once outside the timed statement."""
+REPEATS = 7
+
+
+def timeit_run(n, state, algorithm, h, repeats=REPEATS):
+    """Time one repository search on one board with IPython's %timeit: one search per repeat, `repeats`
+    repeats, mean in seconds (the %timeit result's .average) and its standard deviation.
+    The problem is built once outside the timed statement and is NOT wrapped in InstrumentedProblem."""
     from IPython import get_ipython
     ip = get_ipython()
     ip.user_ns.update(_t_problem=new_problem(n, state), _t_algorithm=algorithm, _t_h=h)
-    result = ip.run_line_magic("timeit", f"-q -o -r {repeats} _t_algorithm(_t_problem, _t_h)")
-    return result.best, result.average, result.loops
+    result = ip.run_line_magic("timeit", f"-q -o -n 1 -r {repeats} _t_algorithm(_t_problem, _t_h)")
+    return result.average, result.stdev
 
 
-def timeit_call(fn, nodes, repeats=5):
-    """%timeit a heuristic over a list of nodes. Returns microseconds per call."""
+def peak_memory_kib(n, state, algorithm, h):
+    """Peak Python memory allocated during one search, in KiB, measured with tracemalloc on the plain problem
+    in a separate run (tracemalloc slows the search, so it is never combined with timing).
+    Puzzle construction is outside the traced interval."""
+    problem = new_problem(n, state)
+    gc.collect()
+    tracemalloc.start()
+    try:
+        algorithm(problem, h)
+        _, peak = tracemalloc.get_traced_memory()
+    finally:
+        tracemalloc.stop()
+    return peak / 1024
+
+
+def timeit_call(fn, nodes, repeats=REPEATS):
+    """%timeit a heuristic over a list of nodes. Returns mean microseconds per call."""
     from IPython import get_ipython
     ip = get_ipython()
     ip.user_ns.update(_t_fn=fn, _t_nodes=nodes)
     result = ip.run_line_magic("timeit", f"-q -o -r {repeats} [_t_fn(x) for x in _t_nodes]")
-    return result.best / len(nodes) * 1e6
+    return result.average / len(nodes) * 1e6
 
 
 # ---- the experiment loop (resumable) ----------------------------------------------------------------------
 
 FIELDS = ["problem", "board", "walk", "algorithm", "heuristic", "status", "cost", "expanded", "generated",
-          "goal_tests", "time_best_s", "time_avg_s", "loops"]
+          "goal_tests", "time_mean_s", "time_std_s", "peak_kib"]
 
 
 def run_suite(boards, algorithms, heuristics, budgets, out_csv, max_seconds=None):
-    """For every board x algorithm x heuristic: count once (with a budget); if it solved, time it with %timeit.
+    """For every board x algorithm x heuristic: count once on the instrumented problem (with a budget); if it solved,
+    time it with %timeit (mean of 7) and measure its peak memory with tracemalloc, both on the plain problem.
 
     algorithms: {name: search function from aima.search}; heuristics: {n: {name: function}};
     budgets: {algorithm name: max expansions}. Rows are appended to out_csv, so an interrupted run resumes.
@@ -200,12 +222,13 @@ def run_suite(boards, algorithms, heuristics, budgets, out_csv, max_seconds=None
                 print(f"stopped after {len(done) + k} of {len(done) + len(todo)} runs")
                 return False
             run = count_run(b["n"], b["state"], algorithms[a], heuristics[b["n"]][h], budgets[a])
-            best = avg = loops = ""
+            mean = std = peak = ""
             if run["status"] == "solved":
-                best, avg, loops = timeit_run(b["n"], b["state"], algorithms[a], heuristics[b["n"]][h])
+                mean, std = timeit_run(b["n"], b["state"], algorithms[a], heuristics[b["n"]][h])
+                peak = peak_memory_kib(b["n"], b["state"], algorithms[a], heuristics[b["n"]][h])
             w.writerow({"problem": f"{b['n'] * b['n'] - 1}-puzzle", "board": b["id"], "walk": b["walk"],
                         "algorithm": a, "heuristic": h, **run,
-                        "time_best_s": best, "time_avg_s": avg, "loops": loops})
+                        "time_mean_s": mean, "time_std_s": std, "peak_kib": peak})
             f.flush()
     print(f"all {len(done) + len(todo)} runs done ({time.time() - start:.0f}s this session)")
     return True
