@@ -26,7 +26,8 @@ git diff --stat f104e03 -- aima     # prints nothing when the original code is u
 | `astar_search`, `iterative_deepening_astar_search`, `recursive_best_first_search` | repository, `aima/search.py`, unmodified |
 | `EightPuzzle`, `NPuzzle` (`size=4` is the 15-Puzzle), `InstrumentedProblem` | repository, unmodified |
 | `manhattan_distance` (vectors) | repository, `aima/utils.py` |
-| Timing | IPython `%timeit`, as in `search.ipynb` |
+| Timing | IPython `%timeit` (as in `search.ipynb`): one search per repeat, mean of 7 repeats, on the plain problem without `InstrumentedProblem` |
+| Peak memory | `tracemalloc`, peak traced Python allocation of one separate search on the plain problem |
 | `manhattan` for any board size, `linear_conflict` | ours, `extensions/puzzle_tools.py` |
 | Seeded boards, node budget, resumable experiment loop | ours, `extensions/puzzle_tools.py` |
 
@@ -73,7 +74,7 @@ The searches themselves are deterministic.
 
 ## What reproduces exactly and what does not
 
-Node counts do not depend on the machine, so they should match exactly:
+Node counts do not depend on the machine, so they should match exactly (runtimes and memory are measured in separate passes and are not part of this table):
 
 | Check | Expected |
 |---|---|
@@ -99,7 +100,8 @@ Every notebook records the Python version, operating system, current commit, whe
 
 - Each run is stopped after a node budget (5,000 expansions for A\*, 200,000 for IDA\* and RBFS), because the repository's searches have no limit of their own. Runs that hit it are counted as unsolved and left out of the paired comparisons.
 - Boards are random walks from the goal, so their optimal solutions are short (up to 36 moves for the 15-Puzzle). These are not hard 15-Puzzle instances.
-- Memory use was not measured.
+- Peak memory is the peak of traced Python allocations during one search per configuration, not process memory.
+- No significance tests are reported; ratios, counts of boards where one arm is better and totals are given instead.
 - Heuristics are pure Python, so their per-call cost is higher than in compiled code.
 
 ## Attribution
