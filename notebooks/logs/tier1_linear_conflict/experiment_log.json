@@ -3,7 +3,7 @@
   "repository": "https://github.com/aimacode/aima-python",
   "licence": "MIT",
   "reference_commit": "f104e03",
-  "current_commit": "54a3a66da4a1b91a1501e6a10b7892991a5e9505",
+  "current_commit": "4271651bd9643de57980b422e44c97cfc2133235",
   "base_commit_is_ancestor": true,
   "aima_package_modified": false,
   "algorithm": "aima.search.astar_search (unmodified)",
@@ -51,13 +51,13 @@
       "expanded, Linear Conflict (total)": "7500",
       "expanded ratio LC/MD (geo-mean)": "0.686",
       "boards LC fewer / equal / more": "15 / 11 / 0",
-      "runtime ratio LC/MD (geo-mean)": "0.944",
+      "runtime ratio LC/MD (geo-mean)": "0.946",
       "boards LC faster / slower": "11 / 15",
-      "total time MD (s)": "12.74",
-      "total time LC (s)": "2.11",
+      "total time MD (s)": "13.73",
+      "total time LC (s)": "2.26",
       "peak memory ratio LC/MD (geo-mean)": "0.694",
       "mean peak memory MD (KiB)": "602.3",
-      "mean peak memory LC (KiB)": "257.1"
+      "mean peak memory LC (KiB)": "257.0"
     },
     "8-puzzle": {
       "boards solved by both": "40",
@@ -65,10 +65,10 @@
       "expanded, Linear Conflict (total)": "13828",
       "expanded ratio LC/MD (geo-mean)": "0.665",
       "boards LC fewer / equal / more": "33 / 7 / 0",
-      "runtime ratio LC/MD (geo-mean)": "0.744",
-      "boards LC faster / slower": "26 / 14",
-      "total time MD (s)": "4.35",
-      "total time LC (s)": "1.6",
+      "runtime ratio LC/MD (geo-mean)": "0.76",
+      "boards LC faster / slower": "25 / 15",
+      "total time MD (s)": "4.67",
+      "total time LC (s)": "1.7",
       "peak memory ratio LC/MD (geo-mean)": "0.694",
       "mean peak memory MD (KiB)": "350.8",
       "mean peak memory LC (KiB)": "208.1"
@@ -78,60 +78,60 @@
     "15-puzzle | <=12": {
       "boards": "9.0",
       "expanded ratio LC/MD": "1.0",
-      "runtime ratio LC/MD": "2.784",
+      "runtime ratio LC/MD": "2.765",
       "memory ratio LC/MD": "1.016"
     },
     "15-puzzle | 13-20": {
       "boards": "9.0",
       "expanded ratio LC/MD": "0.674",
-      "runtime ratio LC/MD": "0.941",
+      "runtime ratio LC/MD": "0.96",
       "memory ratio LC/MD": "0.68"
     },
     "15-puzzle | 21-28": {
       "boards": "6.0",
       "expanded ratio LC/MD": "0.426",
-      "runtime ratio LC/MD": "0.251",
+      "runtime ratio LC/MD": "0.249",
       "memory ratio LC/MD": "0.433"
     },
     "15-puzzle | 29+": {
       "boards": "2.0",
       "expanded ratio LC/MD": "0.564",
-      "runtime ratio LC/MD": "0.392",
+      "runtime ratio LC/MD": "0.388",
       "memory ratio LC/MD": "0.566"
     },
     "8-puzzle | <=12": {
       "boards": "13.0",
       "expanded ratio LC/MD": "0.861",
-      "runtime ratio LC/MD": "1.862",
-      "memory ratio LC/MD": "0.928"
+      "runtime ratio LC/MD": "1.968",
+      "memory ratio LC/MD": "0.929"
     },
     "8-puzzle | 13-20": {
       "boards": "16.0",
       "expanded ratio LC/MD": "0.602",
-      "runtime ratio LC/MD": "0.556",
+      "runtime ratio LC/MD": "0.563",
       "memory ratio LC/MD": "0.61"
     },
     "8-puzzle | 21-28": {
       "boards": "11.0",
       "expanded ratio LC/MD": "0.566",
-      "runtime ratio LC/MD": "0.384",
+      "runtime ratio LC/MD": "0.381",
       "memory ratio LC/MD": "0.592"
     }
   },
   "heuristic_call_cost": {
     "8-puzzle": {
-      "Manhattan (us/call)": "2.19",
-      "Linear Conflict (us/call)": "7.48",
-      "LC / MD": "3.42"
+      "Manhattan (us/call)": "2.42",
+      "Linear Conflict (us/call)": "8.25",
+      "LC / MD": "3.41"
     },
     "15-puzzle": {
-      "Manhattan (us/call)": "4.02",
-      "Linear Conflict (us/call)": "13.79",
+      "Manhattan (us/call)": "4.34",
+      "Linear Conflict (us/call)": "14.88",
       "LC / MD": "3.43"
     }
   },
-  "python_version": "3.10.12 (main, Dec  2 2026, 15:13:05) [GCC 11.4.0]",
-  "processor": "aarch64",
-  "operating_system": "Linux-6.8.0-149-generic-aarch64-with-glibc2.35",
-  "timestamp": "2026-12-12T23:23:25.699986"
+  "python_version": "3.10.22 (main, Oct  1 2026, 00:48:01) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "processor": "arm",
+  "operating_system": "macOS-26.5.1-arm64-arm-64bit",
+  "timestamp": "2026-12-13T04:29:18.540264"
 }

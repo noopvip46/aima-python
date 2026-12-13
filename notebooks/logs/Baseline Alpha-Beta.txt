@@ -1,0 +1,35 @@
+Baseline Reproduction - Alpha-Beta Search
+============================================================
+
+Phase: Baseline Reproduction
+Repository: https://github.com/aimacode/aima-python
+Reference commit: f104e03
+Current commit: 4271651bd9643de57980b422e44c97cfc2133235
+Source notebook: games.ipynb
+Algorithm: Alpha-Beta Search
+Problem: TicTacToe
+Random seed: 0
+Empty board initial state: GameState(to_move='X', utility=0, board={}, moves=[(1, 1), (1, 2), (1, 3), (2, 1), (2, 2), (2, 3), (3, 1), (3, 2), (3, 3)])
+Empty board best move: (1, 1)
+Empty board nodes expanded: 10967
+Empty board nodes generated: 18296
+Empty board terminal tests: 18296
+Custom board initial state: GameState(to_move='X', utility='0', board={(1, 1): 'X', (1, 2): 'O', (1, 3): 'X', (2, 1): 'O', (2, 3): 'O', (3, 1): 'X'}, moves=[(2, 2), (3, 2), (3, 3)])
+Custom board best move: (2, 2)
+Custom board nodes expanded: 3
+Custom board nodes generated: 5
+Custom board terminal tests: 5
+Custom board final state: GameState(to_move='O', utility=1, board={(1, 1): 'X', (1, 2): 'O', (1, 3): 'X', (2, 1): 'O', (2, 3): 'O', (3, 1): 'X', (2, 2): 'X'}, moves=[(3, 2), (3, 3)])
+Custom board utility: 1
+Winning move verified: True
+Random vs alpha beta matches: 10
+Random player wins: 0
+Alpha beta player wins: 9
+Random vs alpha beta draws: 1
+Alpha beta self play matches: 10
+Alpha beta self play draws: 10
+All self play matches drawn: True
+Python version: 3.10.22 (main, Oct  1 2026, 00:48:01) [Clang 21.0.0 (clang-2100.3.34.2)]
+Processor: arm
+Operating system: macOS-26.5.1-arm64-arm-64bit
+Timestamp: 2026-12-13T04:22:25.613083

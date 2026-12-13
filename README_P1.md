@@ -33,7 +33,7 @@ git diff --stat f104e03 -- aima     # prints nothing when the original code is u
 
 ## Setup (exact steps)
 
-Tested with **Python 3.10.12** (Linux aarch64) and the package versions in `requirements-p1.txt`. The baseline notebooks were first produced on macOS with Python 3.11.0. Other Python versions were not tested here.
+Tested with **Python 3.10.12** (Linux aarch64) and **Python 3.10.22** (macOS arm64) and the package versions in `requirements-p1.txt`. The baseline notebooks were first produced on macOS with Python 3.11.0. Other Python versions were not tested here.
 
 ```bash
 # 1. Get the code (use your own fork of aimacode/aima-python)
@@ -84,7 +84,7 @@ Node counts do not depend on the machine, so they should match exactly (runtimes
 | Tier 1, A\*, boards solved with both heuristics | 15-Puzzle (26 boards): 18,068 expanded with Manhattan, 7,500 with Linear Conflict. 8-Puzzle (40 boards): 24,274 and 13,828 |
 | IDA\* solved boards | 72 of 72 |
 
-Runtimes depend on the machine. The ratios between algorithms and heuristics should be similar, the absolute times will not be. The numbers in the findings cells of each notebook come from a Linux aarch64 machine and are replaced when you re-run on yours.
+Runtimes depend on the machine. The ratios between algorithms and heuristics should be similar, the absolute times will not be. The numbers in the findings cells of each notebook come from a macOS arm64 machine. Re-running replaces the logs and cell outputs on yours; the findings text is written by hand and does not update.
 
 ## Where the results are
 
